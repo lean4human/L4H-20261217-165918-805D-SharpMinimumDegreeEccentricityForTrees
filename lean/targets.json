@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-165918-805D-SharpMinimumDegreeEccentricityForTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fb9ab29a84dbf5fa84b0d58f78ad44ea5fecac3d1e7f7216ba649dc9ff2cf814",
+      "source": {
+        "revision": "30f3f2258628baeef32dece428a2c3d8e9892053",
+        "path": "README.md",
+        "sha256": "8c01da4c276bcbe9121feab73d5b98f2d5d8b6f95cd87032423f9e3de14a86a1",
+        "authors": [
+          "Carl Johan Casselgren",
+          "Mesfin Masre"
+        ],
+        "locator": "Problem 3.1, printed page 219, the lower-bound question.",
+        "prior_credit": "Casselgren and Masre posed the lower-bound question. Poklukar explicitly identified this direction as remaining in the last paragraph of Section 7 of version one."
+      },
+      "reading": {
+        "en": {
+          "statement": "Determine the sharp lower bound by proving the recurrence below gives a lower bound for every allowed tree and is attained.\n\nFix an integer radius $1\\le R<n$. In a branch state $B_R(s,h,d,\\sigma)$, $s$ is its order, $h$ is its height from its root, $d$ is the root depth measured from the center on its side, and $\\sigma$ records whether the branch contains a vertex of full tree degree $\\Delta$. At a root with $k$ children, take $q=k+1$ as the degree, counting the parent edge. Minimize\n$$\nq^a(R+d)^b+\\sum_{i=1}^k B_R(s_i,h_i,d+1,\\sigma_i)\n$$\nover $1\\le q\\le\\Delta$, positive child sizes $s_i$ with $\\sum_i s_i=s-1$, child heights $0\\le h_i<h$, and flags satisfying $\\sigma=[q=\\Delta]\\lor\\bigvee_i\\sigma_i$. For positive $h$, require at least one child of height $h-1$. At height zero the root has no children. A state with no admissible allocation has no value. Terms requiring such states are omitted.\n\nFor diameter $2R$, use the same recurrence with $s=n$, $h=R$, $d=0$ and $\\sigma=\\mathrm{true}$ at the center. There is no parent edge, so $q=k$, and at least two children must have height $R-1$. For diameter $2R-1$, the candidate costs are\n$$\nB_R(s,R-1,0,\\sigma)+B_R(n-s,R-1,0,\\tau),\\qquad 1\\le s<n,\\quad \\sigma\\lor\\tau.\n$$\nEach branch root counts the center edge as its parent edge. The claimed sharp bound is the smallest of the existing even and odd candidates over all the indicated radii.",
+          "title": "Sharp minimum of the degree-eccentricity index for trees of fixed order and maximum degree",
+          "value": "Verify an exact attainable lower bound for the negative degree and positive eccentricity exponent range."
+        },
+        "zh": {
+          "statement": "证明以下递推值给出每棵可行树的下界，并存在达到该值的树。\n\n固定整数半径 $1\\le R<n$。分支状态 $B_R(s,h,d,\\sigma)$ 中，$s$ 为分支顶点数，$h$ 为从分支根量起的高度，$d$ 为分支根从本侧中心量起的深度，$\\sigma$ 记录该分支是否含有整树度数为 $\\Delta$ 的顶点。根有 $k$ 个孩子时，计入父边得度数 $q=k+1$。取\n$$\nq^a(R+d)^b+\\sum_{i=1}^k B_R(s_i,h_i,d+1,\\sigma_i)\n$$\n的最小值，其中 $1\\le q\\le\\Delta$，孩子大小 $s_i$ 为正且 $\\sum_i s_i=s-1$，孩子高度满足 $0\\le h_i<h$，标记满足 $\\sigma=[q=\\Delta]\\lor\\bigvee_i\\sigma_i$。当 $h>0$ 时至少有一个孩子的高度为 $h-1$。高度为零的根无孩子。没有可行分配的状态无值，跳过需要这种状态的候选。\n\n直径为 $2R$ 时，在中心用相同递推取 $s=n$、$h=R$、$d=0$ 和 $\\sigma=\\mathrm{true}$。中心无父边，故 $q=k$，且至少两个孩子的高度为 $R-1$。直径为 $2R-1$ 时，候选成本为\n$$\nB_R(s,R-1,0,\\sigma)+B_R(n-s,R-1,0,\\tau),\\qquad 1\\le s<n,\\quad \\sigma\\lor\\tau.\n$$\n两侧分支根均将中心边计作父边。所求尖锐下界是所给半径范围内全部有值的奇、偶候选中的最小值。",
+          "title": "固定阶数与最大度的树的度—偏心率指数尖锐下界",
+          "value": "验证负度指数和正偏心指数范围内可达的精确下界。"
+        }
+      }
+    }
+  }
 }
