@@ -32,3 +32,29 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
     Let $n,\Delta$ be integers with $n\ge2$, $1\le\Delta\le n-1$, and either $n=2$ or $\Delta\ge2$. Let $a,b\in\mathbb R$ satisfy $a<0$ and $b>0$. All competing graphs are finite simple trees of order $n$ with maximum degree exactly $\Delta$. Distances count edges and eccentricity is the greatest distance from the vertex to any vertex of the tree. Use the index
     $$\operatorname{DEI}_{a,b}(T)=\sum_{v\in V(T)}\deg_T(v)^a\operatorname{ecc}_T(v)^b.$$
+
+## Source attribution
+
+Authors: Carl Johan Casselgren, Mesfin Masre
+
+Location: Problem 3.1, printed page 219, the lower-bound question.
+
+Casselgren and Masre posed the lower-bound question. Poklukar explicitly identified this direction as remaining in the last paragraph of Section 7 of version one.
+
+Previous manuscript commit: `30f3f2258628baeef32dece428a2c3d8e9892053`
+
+## 中文题面
+
+证明以下递推值给出每棵可行树的下界，并存在达到该值的树。
+
+固定整数半径 $1\le R<n$。分支状态 $B_R(s,h,d,\sigma)$ 中，$s$ 为分支顶点数，$h$ 为从分支根量起的高度，$d$ 为分支根从本侧中心量起的深度，$\sigma$ 记录该分支是否含有整树度数为 $\Delta$ 的顶点。根有 $k$ 个孩子时，计入父边得度数 $q=k+1$。取
+$$
+q^a(R+d)^b+\sum_{i=1}^k B_R(s_i,h_i,d+1,\sigma_i)
+$$
+的最小值，其中 $1\le q\le\Delta$，孩子大小 $s_i$ 为正且 $\sum_i s_i=s-1$，孩子高度满足 $0\le h_i<h$，标记满足 $\sigma=[q=\Delta]\lor\bigvee_i\sigma_i$。当 $h>0$ 时至少有一个孩子的高度为 $h-1$。高度为零的根无孩子。没有可行分配的状态无值，跳过需要这种状态的候选。
+
+直径为 $2R$ 时，在中心用相同递推取 $s=n$、$h=R$、$d=0$ 和 $\sigma=\mathrm{true}$。中心无父边，故 $q=k$，且至少两个孩子的高度为 $R-1$。直径为 $2R-1$ 时，候选成本为
+$$
+B_R(s,R-1,0,\sigma)+B_R(n-s,R-1,0,\tau),\qquad 1\le s<n,\quad \sigma\lor\tau.
+$$
+两侧分支根均将中心边计作父边。所求尖锐下界是所给半径范围内全部有值的奇、偶候选中的最小值。

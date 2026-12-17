@@ -37,7 +37,8 @@ noncomputable def MinimumDEI.branch (delta radius : ℕ) (a b : ℝ) :
           if (∑ i : Fin k, childSize i) = size - 1 ∧
               (∀ i : Fin k, 0 < childSize i ∧ childHeight i < height) ∧
               (if vertexCenter then 2 ≤ tallest else height = 0 ∨ 1 ≤ tallest) ∧
-              reached = decide (degree = delta ∨ ∃ i : Fin k, childReached i = true) then
+              reached = (decide (degree = delta) ||
+                decide (0 < (Finset.univ.filter fun i : Fin k => childReached i = true).card)) then
             let rootCost := Real.rpow (degree : ℝ) a * Real.rpow ((radius + depth : ℕ) : ℝ) b
             (List.ofFn fun i : Fin k =>
               MinimumDEI.branch delta radius a b fuel (childSize i) (childHeight i) (depth + 1)
