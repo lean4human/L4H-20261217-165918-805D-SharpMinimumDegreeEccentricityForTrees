@@ -41,7 +41,7 @@ Location: Problem 3.1, printed page 219, the lower-bound question.
 
 Casselgren and Masre posed the lower-bound question. Poklukar explicitly identified this direction as remaining in the last paragraph of Section 7 of version one.
 
-Previous manuscript commit: `30f3f2258628baeef32dece428a2c3d8e9892053`
+Previous manuscript commit: `f8689ba2731df86e4c1a82cb1e6eaedfec0f8493`
 
 ## 中文题面
 
