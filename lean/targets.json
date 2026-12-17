@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "fb9ab29a84dbf5fa84b0d58f78ad44ea5fecac3d1e7f7216ba649dc9ff2cf814",
+      "target_digest": "3989074828c9e2de7ffd34514e7221aab1080365763b9422c205292327018003",
       "source": {
-        "revision": "30f3f2258628baeef32dece428a2c3d8e9892053",
+        "revision": "f8689ba2731df86e4c1a82cb1e6eaedfec0f8493",
         "path": "README.md",
-        "sha256": "8c01da4c276bcbe9121feab73d5b98f2d5d8b6f95cd87032423f9e3de14a86a1",
+        "sha256": "d0746cc0e149e0a554539857807ed39591750e48563a91d0d32aeae0973befe2",
         "authors": [
           "Carl Johan Casselgren",
           "Mesfin Masre"
