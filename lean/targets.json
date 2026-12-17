@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fb9ab29a84dbf5fa84b0d58f78ad44ea5fecac3d1e7f7216ba649dc9ff2cf814",
-      "source": {
-        "revision": "30f3f2258628baeef32dece428a2c3d8e9892053",
-        "path": "README.md",
-        "sha256": "8c01da4c276bcbe9121feab73d5b98f2d5d8b6f95cd87032423f9e3de14a86a1",
-        "authors": [
-          "Carl Johan Casselgren",
-          "Mesfin Masre"
-        ],
-        "locator": "Problem 3.1, printed page 219, the lower-bound question.",
-        "prior_credit": "Casselgren and Masre posed the lower-bound question. Poklukar explicitly identified this direction as remaining in the last paragraph of Section 7 of version one."
-      },
       "reading": {
         "en": {
           "statement": "Determine the sharp lower bound by proving the recurrence below gives a lower bound for every allowed tree and is attained.\n\nFix an integer radius $1\\le R<n$. In a branch state $B_R(s,h,d,\\sigma)$, $s$ is its order, $h$ is its height from its root, $d$ is the root depth measured from the center on its side, and $\\sigma$ records whether the branch contains a vertex of full tree degree $\\Delta$. At a root with $k$ children, take $q=k+1$ as the degree, counting the parent edge. Minimize\n$$\nq^a(R+d)^b+\\sum_{i=1}^k B_R(s_i,h_i,d+1,\\sigma_i)\n$$\nover $1\\le q\\le\\Delta$, positive child sizes $s_i$ with $\\sum_i s_i=s-1$, child heights $0\\le h_i<h$, and flags satisfying $\\sigma=[q=\\Delta]\\lor\\bigvee_i\\sigma_i$. For positive $h$, require at least one child of height $h-1$. At height zero the root has no children. A state with no admissible allocation has no value. Terms requiring such states are omitted.\n\nFor diameter $2R$, use the same recurrence with $s=n$, $h=R$, $d=0$ and $\\sigma=\\mathrm{true}$ at the center. There is no parent edge, so $q=k$, and at least two children must have height $R-1$. For diameter $2R-1$, the candidate costs are\n$$\nB_R(s,R-1,0,\\sigma)+B_R(n-s,R-1,0,\\tau),\\qquad 1\\le s<n,\\quad \\sigma\\lor\\tau.\n$$\nEach branch root counts the center edge as its parent edge. The claimed sharp bound is the smallest of the existing even and odd candidates over all the indicated radii.",
@@ -36,7 +23,44 @@
           "title": "固定阶数与最大度的树的度—偏心率指数尖锐下界",
           "value": "验证负度指数和正偏心指数范围内可达的精确下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=2 时 Δ=1，R=1 的边中心给出 K₂，指数为 2。Δ=2 时唯一树形是路径，Δ=n−1 时是星，星的指数为 (n−1)^a+(n−1)2^b。a=0、b=0 与单顶点均超出固定域。空分配以 none 表示。",
+        "correspondence": {
+          "conclusion": "显式递推返回 some value，同一个 value 是每棵允许树的下界，且由一棵允许树达到。书面推导还说明如何沿最优分配回溯。",
+          "correspondence": "README 的带父边分支、无父边顶点中心和双分支边中心分别由 MinimumDEI.branch 的中心标志与 MinimumDEI.minimum 的偶、奇分支实现。wishpool_target_prop 把递推值、普遍下界和图见证绑定到同一数值。",
+          "definitions": "对实际有限简单树求顶点和，逐项为度的 a 次幂乘偏心率的 b 次幂。MinimumDEI.branch 记录大小、精确树高、根深和全度标记，MinimumDEI.minimum 枚举单中心和边中心，Option ℝ 区分可达数值和空状态。",
+          "hypotheses": "n、Δ 为自然数，n≥2，1≤Δ≤n−1，且 n=2 或 Δ≥2。a、b 为实数，a<0、b>0。参与比较的图须为树且最大度恰为 Δ。",
+          "reviewer": "site-review-SkKQpyMTN0VqaECbPmNmfGkLAFT6w1hSJHYw8qaFOQ0",
+          "scope": "覆盖 Problem 3.1 下界方向的全部正度可行域与 a<0、b>0。K₂ 源于原问题的阶数和最大度条件，位于 Poklukar 的 n≥3 树类之外。单顶点的负度幂需另立约定。上下界原问题还包含上界方向，本目标独立陈述下界。冻结声明要求达界存在，书面材料给出回溯构造及保留所有最优分配时的等号判据。",
+          "source_statement": "Casselgren–Masre Problem 3.1（印刷页 219，PDF 第 8 页）询问 a<0、b>0 下固定阶数和最大度树的上下界。第 213 页给出指数定义。Poklukar v1 §7 末段单列最小值方向。"
+        },
+        "dependencies": "Casselgren–Masre 的指数定义及 Problem 3.1，Poklukar v1 §7 的问题定位，两次 #68 本地复核中的树中心分解和按树高归纳。固定 Lean 文本 import Mathlib，使用有限简单图、Real.rpow 与有限枚举。正式 Lean 验证等待官方回执。",
+        "domains": "图域为 SimpleGraph (Fin n) 中满足 IsTree 与 T.maxDegree=delta 的图。指数为实数幂。分支的阶数、高度和深度为自然数，度是否达到 Δ 为布尔状态，成本为 Option ℝ。",
+        "evidence": {
+          "audit_sha256": "957e471712e8589668fa61b922dc9700854f30ea6a842d3090f0f72df5a83eaa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "203a8bfd036f334c7bfdfa9e4e8fb1c2f3363bb2350882d08e908839e9a53c5c"
+        },
+        "nonvacuity": "n=2 取 K₂。n≥3 时从 Δ 叶星出发，在一条臂上延长至 n 个顶点，仍有精确最大度 Δ。每棵允许树有符合高度约束的中心分解，给出至少一个有效数值候选。",
+        "preparer": "site-publication-30f3f2258628baeef32dece428a2c3d8e9892053",
+        "reviewer": "site-review-SkKQpyMTN0VqaECbPmNmfGkLAFT6w1hSJHYw8qaFOQ0",
+        "source_sha256": "8c01da4c276bcbe9121feab73d5b98f2d5d8b6f95cd87032423f9e3de14a86a1",
+        "target_digest": "fb9ab29a84dbf5fa84b0d58f78ad44ea5fecac3d1e7f7216ba649dc9ff2cf814"
+      },
+      "source": {
+        "authors": [
+          "Carl Johan Casselgren",
+          "Mesfin Masre"
+        ],
+        "locator": "Problem 3.1, printed page 219, the lower-bound question.",
+        "path": "README.md",
+        "prior_credit": "Casselgren and Masre posed the lower-bound question. Poklukar explicitly identified this direction as remaining in the last paragraph of Section 7 of version one.",
+        "revision": "30f3f2258628baeef32dece428a2c3d8e9892053",
+        "sha256": "8c01da4c276bcbe9121feab73d5b98f2d5d8b6f95cd87032423f9e3de14a86a1"
+      },
+      "state": "ready",
+      "target_digest": "fb9ab29a84dbf5fa84b0d58f78ad44ea5fecac3d1e7f7216ba649dc9ff2cf814"
     }
   }
 }
