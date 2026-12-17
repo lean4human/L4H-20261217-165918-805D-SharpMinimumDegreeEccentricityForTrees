@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K₂ 每个顶点的度和偏心率均为 1，故总值是 2。",
+      "clause": "index",
+      "conclusion": "指数与 README 和原论文所用的度幂乘偏心率幂的顶点和一致。",
+      "definitions": "MinimumDEI.index 对每个顶点以 Real.rpow 分别处理 T.degree 与 T.eccent，并相乘求和。连通有限树的偏心率为有限自然数，其 toNat 保留原值。",
+      "dependencies": "Casselgren–Masre 第 213 页指数定义，Mathlib 的有限图度、偏心率及 Real.rpow。",
+      "hypotheses": "主声明给出 IsTree、n≥2、精确最大度及 a<0、b>0。树上各顶点的度和偏心率为正。",
+      "nonvacuity": "K₂ 与任意可行参数的延臂星树均提供指数适用对象。",
+      "quantifiers": "对每棵允许的 T 及实参数 a、b，遍历 Fin n 的全部顶点。",
+      "scope_and_credit": "采用 Casselgren 与 Masre 的原指数定义，顶点具体编号对指数无影响。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 强制 delta=1。n≥3 要求 delta≥2。a=0 与 b=0 不在域内，n=1 的零度负幂需另立约定。",
+      "clause": "domain",
+      "conclusion": "两种表述采用同一正度可行域，指数范围覆盖所有 b>0。",
+      "definitions": "Fin n 是 n 个顶点的标号集，delta 表示允许树的精确最大度。",
+      "dependencies": "有限非平凡树的阶数及最大度限制，Casselgren–Masre Problem 3.1。",
+      "hypotheses": "2≤n，1≤delta≤n−1，且 n=2 或 2≤delta。a<0，0<b。树及 T.maxDegree=delta 在同一声明的图量词处施加。",
+      "nonvacuity": "从 Δ 叶星延长一臂到 n 个顶点，n=2 时直接取边。",
+      "quantifiers": "对任意 n、delta : ℕ 和 a、b : ℝ，在给定不等式成立时断言结论。",
+      "scope_and_credit": "这是原问题下界子问的可行域。K₂ 在该域内，Poklukar v1 所定义的树类从 n=3 起。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h=0 时仅 s=1 且标记与根度相符的状态可达。入口燃料为 n，实际树高至多 n−1 且递归高度严格下降。",
+      "clause": "branch-recurrence",
+      "conclusion": "所有合法子分配的可达成本参加最小化。没有有效分配时返回 none。Fin k 对子分配的顺序枚举允许等价排列而保持最小值。",
+      "definitions": "普通分支的 q=k+1。每个孩子的深度为 d+1。根成本是 q^a(R+d)^b，add 传播 none，best 取所有有效值的最小值。",
+      "dependencies": "MinimumDEI.best 与 MinimumDEI.add，按高度归纳的分解和拼接，真实中心分解中 ecc=R+d。",
+      "hypotheses": "1≤q≤Δ，子大小为正且总和 s−1，子高严格小于 h。h>0 时至少一支高 h−1，h=0 时无孩子。σ 恰表示根度等于 Δ 或任一子标记为真。",
+      "nonvacuity": "带父边的叶根给出 s=1、h=0、q=1 的可达状态，标记由 Δ 是否为 1 决定。",
+      "quantifiers": "固定 Δ、R、a、b 与状态 (s,h,d,σ)。枚举 k 个孩子及每个孩子的大小、高度、达度标记。",
+      "scope_and_credit": "中心分支递推是 #68 本地给出的明确下界计算方法，原论文提供所求极值问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "R=1 的偶直径是 2，最小例为三顶点路径。少于两条最深支的中心项被排除。",
+      "clause": "even-center",
+      "conclusion": "两条最深分支产生直径 2R。任一点深度 d 的偏心率为 R+d，上界由经中心的距离得到，等号由另一条最深分支达到。",
+      "definitions": "偶直径 2R 的中心是一个顶点。even 以 s=n、h=R、d=0、达度标记 true 和 vertexCenter=true 调用 branch。",
+      "dependencies": "MinimumDEI.branch 中 parentEdges 与 tallest 条件，以及树的中心性质。",
+      "hypotheses": "中心无父边，q=k，至少两个孩子高 R−1。其余子分配约束与 branch 一致。",
+      "nonvacuity": "三顶点路径在 R=1 取得有效偶候选。其他参数下若该类型为空，整体最小值仍可由另一中心类型取得。",
+      "quantifiers": "每个 1≤R<n 枚举所有可达的偶直径中心分配。",
+      "scope_and_credit": "单中心成本是 #68 递推的一部分，适用于偶直径树。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "R=1 时两侧高度均为零。可达配置给出 K₂，两个根的度各为 1。",
+      "clause": "odd-center",
+      "conclusion": "拼接得到直径 2R−1，深度 d 的顶点到对侧最深点的距离为 R+d，同侧距离至多 R+d−1。有效成本取最小值。",
+      "definitions": "两侧分支在深度 0 开始，高度均为 R−1，根都把恢复的中心边计为父边。两侧成本以 MinimumDEI.add 相加。",
+      "dependencies": "MinimumDEI.branch、MinimumDEI.add 与边中心的距离分解。",
+      "hypotheses": "两侧大小为 s 与 n−s。三组标记恰对应 σ∨τ。两侧状态都须可达。",
+      "nonvacuity": "K₂ 在 R=1、s=1、两标记为真时给出可达数值 2。",
+      "quantifiers": "固定半径 R，遍历所有 1≤s<n 的边两侧大小及至少一个为真的标记组合。",
+      "scope_and_credit": "边中心项源于 #68 本地递推，并包含原问题可行域内的 K₂。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "某个半径或某种中心类型可没有候选。n=2 时半径列表仅含 1。",
+      "clause": "global-minimum",
+      "conclusion": "MinimumDEI.minimum 给出所有现存中心候选的最小值，正是 README 所指定的递推数值。",
+      "definitions": "MinimumDEI.best 从 none 开始折叠候选，只对存在的实数值取最小值。",
+      "dependencies": "有限半径区间、两类中心分解及 MinimumDEI.best 的 Option 语义。",
+      "hypotheses": "候选须满足相应中心和全度约束，且各必要分支都有数值。",
+      "nonvacuity": "每棵允许树均有半径在该列表内的合法中心分解，可行域内至少一个候选存在。",
+      "quantifiers": "遍历自然数区间 1≤R≤n−1 的全部半径，对每个半径比较偶候选和奇候选。",
+      "scope_and_credit": "计算目标属于 #68 本地工作，覆盖固定阶数和精确最大度的下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K₂ 的值为 2。路径和星均纳入，星的指数为 (n−1)^a+(n−1)2^b。",
+      "clause": "bound-attainment",
+      "conclusion": "value 同时满足普遍下界和存在等号见证，故为尖锐下界。",
+      "definitions": "value 由 MinimumDEI.minimum n delta a b = some value 固定。被比较和达界的量均为 MinimumDEI.index T a b。",
+      "dependencies": "按子树高度归纳与中心最优值回溯已经过 #68 书面推导和独立复核。冻结 Lean 的正式验证等待官方回执。",
+      "hypotheses": "图类为 Fin n 上的简单树且最大度恰为 Δ，指数及自然数参数满足主声明约束。",
+      "nonvacuity": "可行树提供中心分解。反向沿最小分配拼接给出真正的树及同一最小数值。",
+      "quantifiers": "对每组允许参数存在一个实数 value。随后量化所有允许树，并另给一个允许树见证。",
+      "scope_and_credit": "冻结结论是递推值、下界与一棵达界树的存在。可执行的回溯选取方式与保留全部最优分配时的等号判据见本地数学材料。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "401d482b8198ccee7a009299c530c64389459f48b6b6dc0d3ea6854ac9209d74",
+  "repository": "lean4human/L4H-20261217-165918-805D-SharpMinimumDegreeEccentricityForTrees",
+  "reviewer_operation": "site-review-zBTJvnqN7obEMsRN5PZSM780tXm2YEelCdDYdneRBJA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已核对 Casselgren–Masre 的定义及 Problem 3.1、Poklukar v1 §7 末段、保存的业务请求及 revision 1 的冻结文件。条款覆盖指数、假设、带父边分支、两种中心、跨半径最小值及其普遍下界和达界性。每棵树的唯一中心类型给出相应分解，精确高度和全度标记保证反向拼接保持中心、偏心率、阶数和最大度。书面推导以子状态替换及有限取最小值证明精确性。Casselgren 与 Masre 提出原问题，Poklukar 记录最小值的后续定位，递推与达界论证归于 #68 本地工作。 https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf#page=8 · https://arxiv.org/html/2612.16448v1#S7.p3.1",
+  "source_digest": "d0746cc0e149e0a554539857807ed39591750e48563a91d0d32aeae0973befe2",
+  "target_id": "proposition"
+}
